@@ -24,6 +24,6 @@
     "passwords": "bash make-site.sh && node passwords-moved.mjs"
   },
   "devDependencies": {
-    "puppeteer-core": "^25.14.0"
+    "puppeteer-core": "^25.18.1"
   }
 }
