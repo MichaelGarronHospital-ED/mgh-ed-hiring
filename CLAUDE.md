@@ -7,10 +7,16 @@ Full design and reference data (committee, candidates, questions, rules) live in
 ## This repo
 
 - **Lives in the `MichaelGarronHospital-ED` org as `mgh-ed-hiring`**, served by GitHub
-  Pages from `main` (root folder, no build step) at
-  `https://michaelgarronhospital-ed.github.io/mgh-ed-hiring/`. The repo name is part of
-  every shared link and QR code: renaming it breaks them all, because GitHub
-  does not redirect Pages sites.
+  Pages from `main` (root folder) at
+  `https://michaelgarronhospital-ed.github.io/mgh-ed-hiring/`. No build step: the empty
+  `.nojekyll` file makes Pages copy the files as they are, so no Markdown note becomes a
+  web page and no `{%` in a note can stop a deploy. Keep it.
+- **Never rename the repo, the org or DrAlvinYang.** The org name and the repo name are
+  part of every shared link, QR code and saved password: renaming either breaks them all,
+  because GitHub does not redirect Pages sites, and it frees the old name for anyone, who
+  could then publish a copy of this page at the old address. The same holds for the
+  `DrAlvinYang` account until its redirect repo is retired (2027-06-30). If a rename is
+  ever forced, register the old name again at once as an empty placeholder org or account.
 - **Split out of the old `DrAlvinYang/ED-motion-voting` repo in Oct 2026.**
   That repo now holds only redirect pages pointing here. Its history was
   filtered to this tool, so paths in old commits and in `CHANGES.md` may still
@@ -28,8 +34,9 @@ Full design and reference data (committee, candidates, questions, rules) live in
 - **Run locally:** `python3 -m http.server 8000`, then open http://localhost:8000.
   This talks to the **live** Firebase project and real applicant data: look, don't edit.
   For a safe copy with Firebase switched off, use `sim/make-site.sh` (builds `sim/site/`).
-- **Rules tests:** `cd tests && npm install && npm test` (Firestore emulator; needs Java). 344 tests
-  on R15 (rules tests and the unit tests of the pure modules).
+- **Rules tests:** `cd tests && npm install && npm test` (Firestore emulator; needs Java). 349 tests
+  (rules tests, the unit tests of the pure modules and `repo-hygiene.test.mjs`; Dec 2026:
+  348 pass, 1 todo, the Claude settings check, until Alvin applies the settings change).
 - **Real page against the emulators:** `cd sim && npm run emulator` (needs `tests/` installed
   and Java). Runs the real FirestoreStore and Firebase Auth against local emulators with the
   real `firestore.rules` (`sim/emulator.mjs`); the patch that points the copy at the emulators
@@ -52,10 +59,13 @@ Full design and reference data (committee, candidates, questions, rules) live in
   Dependabot (`.github/dependabot.yml`) proposes updates monthly, one grouped PR per folder.
 - **Accounts:** repo owned by the `MichaelGarronHospital-ED` org (department login
   `MGH-ED-Admin`). Firebase project `mgh-ed-hiring` is owned by the Google account on
-  MGHEmergencyDepartmentAdministration@tehn.ca (second Owner: dralvinyang@gmail.com,
-  until another ED person is added). Free Spark plan. Publish rules with
-  `npx firebase-tools deploy --only firestore:rules` (department login); live rules matched
-  the repo on 2026-10-14. Applicant files (CVs) are NOT in this
+  MGHEmergencyDepartmentAdministration@tehn.ca (and a second Owner, named in the private
+  mgh-ed-ops README, until another ED person is added). Free Spark plan. Publish rules with
+  the Firebase tool pinned by `tests/package-lock.json` (`cd tests && npm install` first),
+  from the repo root: `./tests/node_modules/.bin/firebase deploy --only firestore:rules`
+  (department login; `login` the same way). Never through `npx`: that runs whatever
+  version npm has newest that day with the department login, outside the lockfile and
+  Dependabot's 14-day wait. Live rules matched the repo on 2026-10-14. Applicant files (CVs) are NOT in this
   public repo; they stay in Alvin's "ED Interviews" folder.
 
 ## Tabs and Setup (R11, Oct 18 2026)
