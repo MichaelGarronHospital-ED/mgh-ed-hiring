@@ -24,6 +24,28 @@ the three role-account sign-ins (see the console steps in README).
 
 ---
 
+## Repo hygiene: .nojekyll, the pinned Firebase tool, the rename rule (Dec 13 2026)
+
+Docs and one empty file only: no page, rules, stored values or data change, so no new `?v=`.
+
+- **`.nojekyll`** (empty, committed): GitHub Pages now copies the files as they are. Before,
+  Pages ran Jekyll, which turned the Markdown notes into web pages and could stop a deploy on
+  text it did not understand. Undo: remove the file.
+- **Rules are published with the Firebase tool `tests/package-lock.json` pins**
+  (`./tests/node_modules/.bin/firebase`, after `cd tests && npm install`), never
+  `npx firebase-tools`, which runs npm's newest release with the department login, outside
+  the lockfile and Dependabot's 14-day wait. `scripts/README.md`'s emulator line uses the same copy.
+- **Never rename the repo, the org or DrAlvinYang** (until its redirect repo is retired,
+  2027-06-30): Pages does not redirect and the old name is free for anyone. If a rename is
+  ever forced, register the old name again at once as an empty placeholder.
+- CLAUDE.md no longer names the second Firebase Owner's personal address (it is in the private
+  workspace README).
+- `tests/repo-hygiene.test.mjs` checks all of this, and that no tracked note carries a
+  personal mail address. A fifth check (the committed Claude settings do not allow every
+  command) is a `todo` until Alvin applies that settings change himself; then drop `todo`.
+
+---
+
 ## R15: "Leave page?" while a save is waiting; no offline backup from memory (Oct 19 2026)
 
 The open TODO item "closing the tab while a save is still waiting loses it; an offline Admin

@@ -113,7 +113,7 @@ Firestore emulator and skips the sign-in, so you can rehearse on throwaway data.
 `seed-migration.mjs` writes a fixture reproducing the remove-and-re-add mess:
 
 ```bash
-npx firebase-tools emulators:start --only firestore --project mgh-ed-hiring &
+../tests/node_modules/.bin/firebase emulators:start --only firestore --project mgh-ed-hiring &   # pinned by tests/ (npm install there first)
 ED_IV_EMULATOR=127.0.0.1:8080 node seed-migration.mjs
 ED_IV_EMULATOR=127.0.0.1:8080 node migrate-candidate.mjs --from "Rosalind Ashcombe" --to "Rosalind Ashcomb"
 ED_IV_EMULATOR=127.0.0.1:8080 node seed-migration.mjs dump

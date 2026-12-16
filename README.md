@@ -26,7 +26,8 @@ Design + decisions live in [`DESIGN.md`](DESIGN.md); the paneling algorithm is i
 | Owner | Alvin Yang |
 | Firebase project | `mgh-ed-hiring` (config in [`js/config.js`](js/config.js), public by design) |
 
-- **Deploys:** GitHub Pages, from `main`, root folder, no build step. A push to
+- **Deploys:** GitHub Pages, from `main`, root folder, no build step (the empty
+  `.nojekyll` file tells Pages to copy the files as they are; keep it). A push to
   `main` is live about a minute later.
 - **Secrets:** none in the repo and none in GitHub Actions. The ED, Admin and
   Guest passwords are shared by word of mouth and are only the passwords of Firebase
@@ -39,6 +40,11 @@ Design + decisions live in [`DESIGN.md`](DESIGN.md); the paneling algorithm is i
   repo now only redirects here, keeping the path, query string and #hash, so
   links already sent to applicants and the committee still work. The voting tool
   that shared that repo is now `mgh-ed-motion-voting`.
+- **Never rename the repo, the org or DrAlvinYang** (until its redirect repo is retired on
+  2027-06-30): the name is part of the address in every QR code, link and saved password,
+  GitHub Pages does not redirect, and a renamed org or account frees its old name for anyone
+  to claim. If a rename is ever forced, register the old name again at once as an empty
+  placeholder org or account.
 
 ## Passwords: the ED tools' three shared passwords
 
@@ -262,11 +268,15 @@ withdrawal never removes anyone by itself. All of these are low-impact and docum
 (`mgh-ed-hiring`) and at `firestore.rules`, so the console paste above can be replaced by:
 
 ```bash
-npx firebase-tools login                    # once, as the department Google account
-node scripts/sync-allowed.mjs --apply       # first, as above
-npx firebase-tools deploy --only firestore:rules
+cd tests && npm install && cd ..                # the Firebase tool the lockfile pins
+./tests/node_modules/.bin/firebase login        # once, as the department Google account
+node scripts/sync-allowed.mjs --apply           # first, as above
+./tests/node_modules/.bin/firebase deploy --only firestore:rules
 ```
 
+Run them from the repo root (where `firebase.json` is). Use this pinned copy, never
+`npx`: `npx` runs whatever version npm has newest that day with the department login,
+while the lockfile's version has passed Dependabot's 14-day wait and the tests.
 `--only firestore:rules` publishes the rules and nothing else (no hosting, no data).
 The tests in `tests/` keep their own emulator-only `firebase.json` and are unaffected.
 
